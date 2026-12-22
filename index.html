@@ -1,0 +1,2424 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Smart Campus Venue Booking Portal for Aditya Institute of Technology and Management.">
+  <meta name="theme-color" content="#102b46">
+  <title>Aditya Institute of Technology and Management | Venue Booking</title>
+
+  <style>
+    /* =====================================================================
+       1. DESIGN TOKENS & BASE RESET
+       Institutional palette: Deep Navy, Academic Teal, and Restrained Brass
+       ===================================================================== */
+    :root {
+      --navy: #102b46;
+      --blue: #176b78;
+      --teal: #176b78;
+      --gold: #c6a45b;
+      --sky: #0f8e8e;
+      --bg: #f4f6f5;
+      --ink: #20313e;
+      --muted: #687985;
+      --line: #dce4e6;
+      --green: #237a59;
+      --red: #b44d4d;
+      --amber: #9a6a22;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font: 14px/1.45 Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+
+    /* =====================================================================
+       2. BUTTONS & FORM CONTROLS
+       ===================================================================== */
+    button,
+    input,
+    select,
+    textarea {
+      font: inherit;
+    }
+
+    button {
+      cursor: pointer;
+      border: 0;
+      border-radius: 4px;
+      padding: 9px 13px;
+      background: var(--teal);
+      color: #fff;
+      font-weight: 650;
+      letter-spacing: 0.01em;
+    }
+
+    button:hover {
+      filter: brightness(1.05);
+    }
+
+    button:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .secondary {
+      background: #f1f4f3;
+      color: var(--navy);
+      border: 1px solid #d7e0e1;
+    }
+
+    .danger {
+      background: #ae4848;
+    }
+
+    .success {
+      background: #287653;
+    }
+
+    .small {
+      padding: 6px 9px;
+      font-size: 12px;
+    }
+
+    /* Form field wrapper and inputs */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin: 10px 0;
+    }
+
+    .field label {
+      font-size: 12px;
+      color: #506477;
+      font-weight: 650;
+    }
+
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      border: 1px solid #cfd9da;
+      border-radius: 4px;
+      padding: 9px;
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .field textarea {
+      min-height: 70px;
+      resize: vertical;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0 12px;
+    }
+
+    .requester-details {
+      display: grid;
+      gap: 2px;
+      margin-top: 6px;
+      font-size: 12px;
+      overflow-wrap: anywhere;
+    }
+
+    .requester-details span {
+      color: var(--muted, #64748b);
+    }
+
+    .requester-profile-card {
+      border: 1px solid var(--line, #dbe3ea);
+      border-radius: 12px;
+      padding: 14px;
+      margin: 14px 0;
+      background: var(--surface-soft, #f8fafc);
+    }
+
+    .requester-profile-card h3 {
+      margin: 0 0 12px;
+    }
+
+    .requester-profile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .requester-profile-grid>div {
+      display: grid;
+      gap: 3px;
+      overflow-wrap: anywhere;
+    }
+
+    @media (max-width: 600px) {
+      .requester-profile-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .notification-unread {
+      border-left: 3px solid var(--teal);
+      padding-left: 12px;
+      background: #f5faf9;
+    }
+
+    @media (max-width: 760px) {
+      .topbar {
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 12px 16px;
+      }
+
+      .brand-lockup {
+        min-width: 0;
+      }
+
+      .nav {
+        justify-content: flex-start;
+      }
+
+      .shell {
+        padding: 0 14px;
+        margin: 18px auto;
+      }
+
+      .page-head {
+        align-items: flex-start;
+        flex-direction: column;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* =====================================================================
+       3. TOP NAVIGATION BAR & BRANDING
+       ===================================================================== */
+    .topbar {
+      height: auto;
+      min-height: 70px;
+      background: var(--navy);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 26px;
+      gap: 16px;
+      border-bottom: 3px solid var(--gold);
+      box-shadow: 0 2px 8px #102b4220;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      min-width: 240px;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      flex: 0 0 44px;
+      filter: drop-shadow(0 2px 3px #0002);
+    }
+
+    .brand-copy {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.2;
+    }
+
+    .brand-copy strong {
+      font-family: Georgia, serif;
+      font-size: 14px;
+      letter-spacing: 0.02em;
+      color: #fff;
+    }
+
+    .brand-copy small {
+      font-size: 9px;
+      letter-spacing: 0.14em;
+      color: #c9d6df;
+      margin-top: 4px;
+    }
+
+    .nav {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .nav button {
+      background: transparent;
+      color: #d8e6f1;
+      font-size: 12px;
+      padding: 7px 9px;
+      border-radius: 3px;
+    }
+
+    .nav button.active,
+    .nav button:hover {
+      background: #ffffff20;
+      color: #fff;
+    }
+
+    .nav button.active {
+      border-bottom: 2px solid var(--gold);
+    }
+
+    /* =====================================================================
+       4. LAYOUT SHELL, GRIDS & CARDS
+       ===================================================================== */
+    .shell {
+      max-width: 1240px;
+      margin: 26px auto;
+      padding: 0 22px;
+    }
+
+    .page-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      margin-bottom: 18px;
+    }
+
+    .eyebrow {
+      font-size: 11px;
+      color: #8a6e35;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      font-weight: 750;
+    }
+
+    .page-head h1 {
+      margin: 3px 0 4px;
+      font-size: 25px;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    .sub {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 5px;
+      padding: 17px;
+      box-shadow: 0 2px 7px #102b4609;
+    }
+
+    .card h2,
+    .card h3,
+    .venue h3 {
+      margin: 0;
+      color: var(--navy);
+      font-family: Georgia, "Times New Roman", serif;
+    }
+
+    .card h2 {
+      font-size: 19px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .grid.two {
+      grid-template-columns: 2fr 1fr;
+    }
+
+    .grid.four {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    .stat {
+      padding: 13px;
+      border-top: 3px solid var(--gold);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 24px;
+      color: var(--navy);
+    }
+
+    .stat span {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    .row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-top: 10px;
+    }
+
+    .meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* =====================================================================
+       5. VENUE CARDS & CAMPUS PHOTO STRIP
+       ===================================================================== */
+    .venue {
+      display: flex;
+      flex-direction: column;
+      padding: 0;
+      overflow: hidden;
+      gap: 0;
+    }
+
+    .venue h3 {
+      font-size: 16px;
+    }
+
+    .venue-body {
+      padding: 14px 15px 15px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .venue-photo {
+      height: 132px;
+      position: relative;
+      background: #dbe5e4;
+      overflow: hidden;
+    }
+
+    .venue-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.82);
+    }
+
+    .venue-photo::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #102b4638, transparent 55%);
+    }
+
+    .venue-code {
+      position: absolute;
+      z-index: 1;
+      left: 12px;
+      bottom: 10px;
+      color: #fff;
+      font-size: 10px;
+      font-weight: 750;
+      letter-spacing: 0.12em;
+    }
+
+    .campus-strip {
+      display: grid;
+      grid-template-columns: 1.4fr 1fr 1fr;
+      gap: 12px;
+      margin: 16px 0;
+    }
+
+    .campus-tile {
+      height: 118px;
+      position: relative;
+      overflow: hidden;
+      border-radius: 5px;
+      background: #dbe4e2;
+    }
+
+    .campus-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: saturate(0.78);
+    }
+
+    .campus-tile::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(0deg, #102b46b5, transparent 72%);
+    }
+
+    .campus-tile span {
+      position: absolute;
+      z-index: 1;
+      left: 13px;
+      bottom: 11px;
+      color: #fff;
+      font: 600 14px Georgia, serif;
+    }
+
+    /* =====================================================================
+       6. STATUS TAGS, NOTICES, TABLES & ACTIVITY FEED
+       ===================================================================== */
+    .tag {
+      display: inline-block;
+      padding: 3px 7px;
+      border-radius: 3px;
+      font-size: 11px;
+      font-weight: 700;
+      background: #edf2f6;
+      color: #536575;
+    }
+
+    .tag.available {
+      background: #e7f1eb;
+      color: #286b4e;
+    }
+
+    .tag.conflict {
+      background: #f8eaea;
+      color: #a34444;
+    }
+
+    .tag.pending {
+      background: #f5f0e4;
+      color: #876321;
+    }
+
+    .tag.cancelled {
+      background: #edf0f2;
+      color: #53616a;
+    }
+
+    .notice {
+      padding: 11px 13px;
+      border-radius: 4px;
+      background: #eaf6f0;
+      color: #176b4d;
+      border: 1px solid #c9e8d8;
+      font-size: 12px;
+      margin: 10px 0;
+    }
+
+    .notice.warn {
+      background: #fff4f1;
+      color: #a43a43;
+      border-color: #f0d0d1;
+    }
+
+    .notice.info {
+      background: #eef5fb;
+      color: #285b83;
+      border-color: #d6e6f4;
+    }
+
+    .table-wrap {
+      overflow: auto;
+    }
+
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 12px;
+    }
+
+    .table th,
+    .table td {
+      text-align: left;
+      padding: 11px 9px;
+      border-bottom: 1px solid var(--line);
+      vertical-align: top;
+    }
+
+    .table th {
+      color: #617386;
+      background: #f8fafc;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .activity {
+      border-left: 2px solid #d8e4ed;
+      padding: 2px 0 14px 13px;
+      margin-left: 5px;
+    }
+
+    .activity b {
+      display: block;
+      font-size: 12px;
+    }
+
+    .activity small {
+      color: var(--muted);
+    }
+
+    .empty {
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    /* =====================================================================
+       7. SIGN-IN SCREEN (SPLIT LAYOUT)
+       ===================================================================== */
+    .signin-wrap {
+      max-width: 1040px;
+      min-height: 590px;
+      margin: 36px auto;
+      background: #fff;
+      border-radius: 5px;
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      box-shadow: 0 12px 36px #102b461c;
+    }
+
+    .intro {
+      position: relative;
+      isolation: isolate;
+      overflow: hidden;
+      padding: 38px;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        linear-gradient(115deg, #102b46ed, #174b5aeb),
+        url("./assets/aitam-campus-photo.webp") center / cover;
+    }
+
+    /* Decorative brass rings in the background of the intro panel */
+    .intro::before,
+    .intro::after {
+      content: "";
+      position: absolute;
+      border: 1px solid #d5bd7b45;
+      border-radius: 50%;
+      z-index: -1;
+      pointer-events: none;
+    }
+
+    .intro::before {
+      width: 340px;
+      height: 340px;
+      right: -115px;
+      top: -95px;
+      box-shadow: 0 0 0 28px #f0e9e908, 0 0 0 58px #ffffff06;
+    }
+
+    .intro::after {
+      width: 180px;
+      height: 180px;
+      right: 38px;
+      bottom: -95px;
+    }
+
+    .intro-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .intro-brand .brand-logo {
+      width: 58px;
+      height: 58px;
+    }
+
+    .intro-brand strong {
+      display: block;
+      font: 600 14px/1.3 Georgia, serif;
+      max-width: 280px;
+    }
+
+    .intro-brand small {
+      display: block;
+      color: #d6e0e6;
+      font-size: 9px;
+      letter-spacing: 0.13em;
+      margin-top: 4px;
+    }
+
+    .intro h1 {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 31px;
+      line-height: 1.12;
+      max-width: 390px;
+      margin: 48px 0 12px;
+    }
+
+    .intro p {
+      max-width: 350px;
+      color: #d8e3e9;
+    }
+
+    .intro .stats {
+      display: flex;
+      gap: 28px;
+      margin-top: 34px;
+      border-top: 1px solid #ffffff3a;
+      padding-top: 18px;
+    }
+
+    .intro .stats b {
+      display: block;
+      font-size: 22px;
+    }
+
+    .login {
+      padding: 48px;
+      align-self: center;
+    }
+
+    .login h2 {
+      margin: 0;
+      color: var(--navy);
+      font-family: Georgia, serif;
+      font-size: 28px;
+    }
+
+    .login .eyebrow {
+      margin-bottom: 8px;
+    }
+
+    .login p {
+      color: var(--muted);
+      font-size: 12px;
+    }
+
+    /* Floating emblem badge displayed on the sign-in screen */
+    .floating-mark {
+      position: fixed;
+      right: 22px;
+      bottom: 24px;
+      width: 64px;
+      height: 64px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      background: #fff;
+      border: 1px solid #e0e5e4;
+      box-shadow: 0 8px 25px #102b4618;
+      opacity: 0.88;
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .floating-mark svg {
+      width: 42px;
+      height: 42px;
+    }
+
+    .floating-mark .brand-logo {
+      width: 42px;
+      height: 42px;
+    }
+
+    /* =====================================================================
+       8. MODALS, TOASTS & FOOTER
+       ===================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: #10263b77;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 10;
+    }
+
+    .modal {
+      width: min(540px, 100%);
+      background: #fff;
+      border-radius: 9px;
+      padding: 20px;
+      box-shadow: 0 18px 60px #061b2d55;
+    }
+
+    .modal h2 {
+      margin: 0 0 4px;
+      color: var(--navy);
+    }
+
+    .modal .close {
+      float: right;
+      background: transparent;
+      color: #536575;
+      font-size: 20px;
+      padding: 0 5px;
+    }
+
+    .modal-foot {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    .toast {
+      position: fixed;
+      right: 20px;
+      bottom: 20px;
+      background: #173c58;
+      color: #fff;
+      padding: 12px 16px;
+      border-radius: 6px;
+      box-shadow: 0 5px 20px #102b4233;
+      z-index: 20;
+      max-width: 340px;
+    }
+
+    .footer {
+      color: #839097;
+      text-align: center;
+      font-size: 11px;
+      padding: 30px;
+    }
+
+    /* =====================================================================
+       9. RESPONSIVE BREAKPOINT (MOBILE < 760px)
+       ===================================================================== */
+    @media (max-width: 760px) {
+
+      .grid,
+      .grid.two,
+      .grid.four {
+        grid-template-columns: 1fr;
+      }
+
+      .topbar {
+        height: auto;
+        min-height: 54px;
+        align-items: flex-start;
+        flex-direction: column;
+        padding: 11px 14px;
+      }
+
+      .brand-lockup {
+        min-width: 0;
+      }
+
+      .brand-copy strong {
+        font-size: 12px;
+      }
+
+      .nav {
+        width: 100%;
+        overflow: auto;
+        justify-content: flex-start;
+      }
+
+      .shell {
+        padding: 0 14px;
+      }
+
+      .signin-wrap {
+        grid-template-columns: 1fr;
+        margin: 14px;
+        min-height: 0;
+      }
+
+      .intro {
+        padding: 25px;
+      }
+
+      .intro h1 {
+        margin: 28px 0 10px;
+      }
+
+      .login {
+        padding: 28px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .page-head {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .campus-strip {
+        grid-template-columns: 1fr;
+      }
+
+      .campus-tile {
+        height: 145px;
+      }
+
+      .floating-mark {
+        display: none;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Root containers for the active screen, modal dialogs, and toast alerts -->
+  <div id="app"></div>
+  <div id="modalRoot"></div>
+  <div id="toastRoot"></div>
+
+  <script>
+    "use strict";
+
+    /* =====================================================================
+       1. DOM REFERENCES & STATIC ASSETS
+       ===================================================================== */
+    const app = document.getElementById("app");
+    const modalRoot = document.getElementById("modalRoot");
+    const toastRoot = document.getElementById("toastRoot");
+
+    // Campus logo image used throughout the existing interface
+    const logoMarkup = `
+      <img class="brand-logo" src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRKLIvnRV1-atDv0IAPZjiGD-KKqJRs4FiMvlX13EW0Gw&s" alt="Aditya Institute of Technology and Management logo">
+    `;
+
+    // Photography mapped to each campus venue ID
+    const venuePhotos = {
+      V01: "https://adityatekkali.edu.in/gallery/main/gs10.png",
+      V02: "https://cache.careers360.mobi/media/presets/720X480/colleges/social-media/media-gallery/5067/2020/8/26/IT%20Lab%20of%20Aditya%20Institute%20of%20Technology%20and%20Management%20Tekkali_IT-Lab.png",
+      V03: "https://adityatekkali.edu.in/mech/gallery/2.png",
+      V04: "https://tse3.mm.bing.net/th/id/OIP.fG3mR92xrxO52yt7HPseRgHaEo?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      V05: "https://tse4.mm.bing.net/th/id/OIP.y0pAdXwMQxwMWT7sONKDrwHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3",
+      V06: "https://tse4.mm.bing.net/th/id/OIP.BShtfKo4qXf3phbDtQh16gHaFj?r=0&rs=1&pid=ImgDetMain&o=7&rm=3"
+    };
+
+    // Screen indexes are kept stable for the remaining workflows.
+    // Booking requests, rejection reasons and cancellations share screen 5.
+    const screens = [
+      ["01", "Sign in"],
+      ["02", "Venue availability"],
+      ["03", "Booking request — available"],
+      ["04", "Booking request — conflict"],
+      null,
+      ["05", "Booking Management"],
+      null,
+      ["07", "Pro arrangements"],
+      ["08", "Admin confirmation"],
+      null,
+      ["10", "Notifications"],
+      null
+    ];
+
+    // Catalog of 6 featured campus venues
+    const venues = [
+      { id: "V01", name: "Main Auditorium", capacity: 450, location: "Central campus · Block A", features: "Stage, projector, sound system", status: "Available" },
+      { id: "V02", name: "Seminar Hall 2", capacity: 120, location: "Academic block · Level 1", features: "Projector, video conference", status: "Available" },
+      { id: "V03", name: "Innovation Lab", capacity: 60, location: "Technology block · Level 2", features: "Workstations, display", status: "Available" },
+      { id: "V04", name: "Conference Room", capacity: 35, location: "Administration block", features: "Screen, whiteboard", status: "Available" },
+      { id: "V05", name: "Open-air Amphitheatre", capacity: 300, location: "North grounds", features: "Outdoor stage, PA system", status: "Available" },
+      { id: "V06", name: "Training Room 1", capacity: 50, location: "Development centre", features: "Projector, movable seating", status: "Available" }
+    ];
+
+    /* =====================================================================
+       2. APPLICATION STATE & LOCALSTORAGE PERSISTENCE
+       ===================================================================== */
+    function todayISO() {
+      const now = new Date();
+      const year = now.getFullYear();
+      const month = String(now.getMonth() + 1).padStart(2, "0");
+      const day = String(now.getDate()).padStart(2, "0");
+      return `${year}-${month}-${day}`;
+    }
+
+    let state = {
+      screen: 0,
+      user: null,
+      profile: null,
+      role: null,
+      requests: [],
+      notifications: [],
+      filter: "All",
+      bookingStatusFilter: "All",
+      venueSearch: "",
+      attendeeFilter: "",
+      date: todayISO(),
+      start: "10:00",
+      end: "12:00",
+      selectedVenue: "V01",
+      lastRequest: null,
+      lastAttempt: null
+    };
+
+    // Screen access is a convenience layer. Firebase Firestore security rules
+    // must enforce the same permissions on the server before production use.
+    const roleScreens = {
+      staff: [1, 2, 5, 10],
+      approver: [5, 10],
+      administrator: [5, 8, 10]
+    };
+
+    const defaultScreenForRole = {
+      staff: 1,
+      approver: 5,
+      administrator: 5
+    };
+
+    function hasRole(...roles) {
+      return roles.includes(state.role);
+    }
+
+    function canAccessScreen(screenIndex) {
+      return Boolean(roleScreens[state.role]?.includes(screenIndex));
+    }
+
+    function requireRole(roles, message = "You do not have permission to perform this action.") {
+      if (!roles.includes(state.role)) {
+        toast(message);
+        return false;
+      }
+      return true;
+    }
+
+    function currentUserEmail() {
+      return String(state.profile?.email || state.user || "").trim().toLowerCase();
+    }
+
+    function ownsRequest(request) {
+      return Boolean(request && currentUserEmail() &&
+        String(request.requester || "").trim().toLowerCase() === currentUserEmail());
+    }
+
+    function requestsVisibleToCurrentUser() {
+      return state.role === "staff"
+        ? state.requests.filter(ownsRequest)
+        : state.requests;
+    }
+
+    function isValidISODate(value) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(String(value || ""))) return false;
+      const [year, month, day] = value.split("-").map(Number);
+      const date = new Date(Date.UTC(year, month - 1, day));
+      return date.getUTCFullYear() === year &&
+        date.getUTCMonth() === month - 1 &&
+        date.getUTCDate() === day;
+    }
+
+    function hasBookingConflict(venueId, date, start, end, excludeId = null, statuses = ["Pending", "Approved"]) {
+      return state.requests.some((request) =>
+        request.id !== excludeId &&
+        request.venueId === venueId &&
+        request.date === date &&
+        statuses.includes(request.status) &&
+        typeof request.start === "string" &&
+        typeof request.end === "string" &&
+        start < request.end &&
+        end > request.start
+      );
+    }
+
+    /**
+     * This version stores demonstration data in this browser only.
+     * It is not a shared database and must not be used as production storage.
+     */
+    const load = () => {
+      try {
+        const saved = JSON.parse(localStorage.getItem("campusVenueDemo") || "null");
+        if (saved && Array.isArray(saved.requests)) {
+          state.requests = saved.requests.filter((item) =>
+            item && typeof item === "object" &&
+            typeof item.id === "string" &&
+            typeof item.venueId === "string" &&
+            typeof item.date === "string" &&
+            typeof item.start === "string" &&
+            typeof item.end === "string" &&
+            typeof item.status === "string"
+          );
+          state.notifications = Array.isArray(saved.notifications)
+            ? saved.notifications.filter((item) => item && typeof item === "object")
+            : [];
+        }
+      } catch (err) {
+        console.warn("Saved demonstration data could not be read:", err);
+        state.requests = [];
+        state.notifications = [];
+      }
+    };
+
+    const save = () => {
+      try {
+        localStorage.setItem("campusVenueDemo", JSON.stringify({
+          requests: state.requests,
+          notifications: state.notifications
+        }));
+        return true;
+      } catch (err) {
+        console.error("Could not save demonstration data:", err);
+        toast("Your browser could not save this change. Check storage permissions.");
+        return false;
+      }
+    };
+
+    load();
+
+    /* =====================================================================
+       3. UTILITY HELPERS (ESCAPING, FORMATTING, TOASTS, MODALS)
+       ===================================================================== */
+
+    const esc = (str) =>
+      String(str ?? "").replace(/[&<>"']/g, (ch) => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+      }[ch]));
+
+    const fmt = (dateStr) => {
+      if (!isValidISODate(dateStr)) return "—";
+      const [year, month, day] = dateStr.split("-").map(Number);
+      return new Date(year, month - 1, day).toLocaleDateString(undefined, {
+        day: "2-digit", month: "short", year: "numeric"
+      });
+    };
+
+    const notify = (title, body, target = {}) => {
+      const notification = {
+        id: (typeof crypto !== "undefined" && crypto.randomUUID)
+          ? crypto.randomUUID()
+          : `${Date.now()}-${Math.random().toString(36).slice(2, 10)}`,
+        title: String(title || "Update"),
+        body: String(body || ""),
+        time: new Date().toISOString(),
+        read: false,
+        recipientEmail: String(target.email || "").trim().toLowerCase(),
+        recipientRole: String(target.role || "").trim().toLowerCase(),
+        createdBy: currentUserEmail()
+      };
+      state.notifications.unshift(notification);
+      return notification;
+    };
+
+    function notificationsForCurrentUser() {
+      const email = currentUserEmail();
+      const role = String(state.role || "").toLowerCase();
+      return state.notifications.filter((item) => {
+        const byUser = item.recipientEmail && item.recipientEmail === email;
+        const byRole = item.recipientRole && item.recipientRole === role;
+        const legacyOwner = !item.recipientEmail && !item.recipientRole &&
+          String(item.createdBy || "").toLowerCase() === email;
+        return byUser || byRole || legacyOwner;
+      });
+    }
+
+    function toast(msg) {
+      toastRoot.innerHTML = `<div class="toast" role="status">${esc(msg)}</div>`;
+      setTimeout(() => {
+        toastRoot.innerHTML = "";
+      }, 2800);
+    }
+
+    function go(screenIndex) {
+      const target = Number(screenIndex);
+      if (!Number.isInteger(target) || target < 0 || target > 11 || !screens[target]) {
+        toast("That page is not available.");
+        return;
+      }
+      if (target !== 0 && !state.user) {
+        state.screen = 0;
+        render();
+        return;
+      }
+      if (target !== 0 && !canAccessScreen(target)) {
+        toast("This page is not available for your account role.");
+        const fallback = defaultScreenForRole[state.role] || 0;
+        state.screen = fallback;
+        render();
+        return;
+      }
+      state.screen = target;
+      modalRoot.innerHTML = "";
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function modal(body, foot) {
+      modalRoot.innerHTML = `
+        <div class="modal-backdrop" onclick="if (event.target === this) closeModal()">
+          <section class="modal" role="dialog" aria-modal="true">
+            ${body}
+            <div class="modal-foot">${foot}</div>
+          </section>
+        </div>
+      `;
+    }
+
+    function closeModal() {
+      modalRoot.innerHTML = "";
+    }
+
+    /* =====================================================================
+       4. SHARED LAYOUT COMPONENTS
+       ===================================================================== */
+
+    function header() {
+      const allowedScreens = roleScreens[state.role] || [];
+      const navButtons = screens
+        .slice(1)
+        .map((screen, i) => ({ screen, index: i + 1 }))
+        .filter(({ screen, index }) => screen && allowedScreens.includes(index))
+        .map(({ screen, index }) => {
+          const isActive = state.screen === index ? "active" : "";
+          const label = screen[1].split(" —")[0];
+          return `<button class="${isActive}" onclick="go(${index})">${esc(label)}</button>`;
+        })
+        .join("");
+
+      const unreadCount = notificationsForCurrentUser().filter((item) => !item.read).length;
+      const userControls = state.user
+        ? `<span style="font-size:12px;color:#d4e4ef">${esc(state.user)} · ${esc(state.role || "")}</span>
+           <button class="secondary small" onclick="go(10)" aria-label="Open notifications">Notifications${unreadCount ? ` (${unreadCount})` : ""}</button>
+           <button class="secondary small" onclick="logout()">Sign out</button>`
+        : "";
+
+      return `
+        <header class="topbar">
+          <div class="brand-lockup">
+            ${logoMarkup}
+            <div class="brand-copy">
+              <strong>Aditya Institute of Technology and Management</strong>
+              <small>VENUE AVAILABILITY &amp; BOOKING PORTAL</small>
+            </div>
+          </div>
+          <nav class="nav" aria-label="Main navigation">${navButtons}</nav>
+          <div>${userControls}</div>
+        </header>
+      `;
+    }
+
+    function shell(title, sub, content, extra = "") {
+      return `
+        ${header()}
+        <main class="shell">
+          <div class="page-head">
+            <div>
+              <div class="eyebrow">Aditya Institute of Technology and Management</div>
+              <h1>${title}</h1>
+              <p class="sub">${sub}</p>
+            </div>
+            ${extra}
+          </div>
+          ${content}
+        </main>
+        <div class="footer">
+          Aditya Institute of Technology and Management · Campus services · Demonstration portal
+        </div>
+      `;
+    }
+
+    function stats() {
+      const availableCount = venues.filter((v) =>
+        !hasBookingConflict(v.id, state.date, state.start, state.end)
+      ).length;
+      const pendingCount = state.requests.filter((r) => r.status === "Pending").length;
+      const approvedCount = state.requests.filter((r) => r.status === "Approved").length;
+
+      return `
+        <div class="grid four">
+          <div class="card stat"><strong>${venues.length}</strong><span>Campus venues</span></div>
+          <div class="card stat"><strong>${availableCount}</strong><span>Listed as available</span></div>
+          <div class="card stat"><strong>${pendingCount}</strong><span>Pending approvals</span></div>
+          <div class="card stat"><strong>${approvedCount}</strong><span>Approved bookings</span></div>
+        </div>
+      `;
+    }
+
+    function venueCards(venueList = venues, alternative = false) {
+      const query = String(state.venueSearch || "").trim().toLowerCase();
+      const attendeeCount = Number(state.attendeeFilter) || 0;
+      const list = venueList.filter((venue) => {
+        const conflicted = hasBookingConflict(venue.id, state.date, state.start, state.end);
+        const status = conflicted ? "Conflict" : "Available";
+        const matchesStatus = state.filter === "All" || status === state.filter;
+        const matchesSearch = !query ||
+          venue.name.toLowerCase().includes(query) ||
+          venue.location.toLowerCase().includes(query) ||
+          venue.features.toLowerCase().includes(query);
+        const matchesCapacity = !attendeeCount || venue.capacity >= attendeeCount;
+        return matchesStatus && matchesSearch && matchesCapacity;
+      });
+
+      const cardsHtml = list.map((venue) => {
+        const conflicted = hasBookingConflict(venue.id, state.date, state.start, state.end);
+        const status = conflicted ? "Conflict" : "Available";
+        const statusClass = conflicted ? "conflict" : "available";
+        const actionLabel = alternative ? "Choose alternative" : "Request booking";
+        return `
+          <article class="card venue">
+            <div class="venue-photo">
+              <img src="${venuePhotos[venue.id]}" alt="${esc(venue.name)} venue" loading="lazy"
+                onerror="this.style.display='none'">
+              <span class="venue-code">${esc(venue.id)} · CAMPUS FACILITY</span>
+            </div>
+            <div class="venue-body">
+              <div class="row">
+                <h3>${esc(venue.name)}</h3>
+                <span class="tag ${statusClass}">${status}</span>
+              </div>
+              <div class="meta">${esc(venue.location)}</div>
+              <div>Capacity: <b>${venue.capacity}</b> people</div>
+              <div class="meta">${esc(venue.features)}</div>
+              <div class="actions">
+                <button class="small" onclick="openRequest('${esc(venue.id)}', ${alternative})">${actionLabel}</button>
+                <button class="small secondary" onclick="details('${esc(venue.id)}')">View details</button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join("");
+
+      return `<div class="grid">${cardsHtml || `<div class="empty">No venues match this filter.</div>`}</div>`;
+    }
+
+    /* =====================================================================
+       5. SCREEN 01: SIGN IN
+       ===================================================================== */
+    function signIn() {
+      app.innerHTML = `
+        <div class="signin-wrap">
+          <section class="intro">
+            <div>
+              <div class="intro-brand">
+                ${logoMarkup}
+                <div>
+                  <strong>Aditya Institute of Technology and Management</strong>
+                  <small>AN AUTONOMOUS INSTITUTION</small>
+                </div>
+              </div>
+              <h1>Campus venue<br>availability<br>&amp; booking</h1>
+              <p>A central service for requesting academic spaces, coordinating campus events and managing venue approvals.</p>
+            </div>
+            <div class="stats">
+              <div><b>06</b><small>FEATURED VENUES</small></div>
+              <div><b>01</b><small>BOOKING PORTAL</small></div>
+            </div>
+          </section>
+
+          <section class="login">
+            <div class="eyebrow">Campus services</div>
+            <h2 id="loginHeading">Choose your login portal</h2>
+            <p id="loginDescription">Select your campus role, then sign in with the account assigned to that role.</p>
+            <form onsubmit="event.preventDefault(); login()">
+              <div class="field">
+                <label for="loginRole">Login as</label>
+                <select id="loginRole" required onchange="updateLoginPortal()">
+                  <option value="staff">Faculty / Coordinator</option>
+                  <option value="approver">Booking Approver</option>
+                  <option value="administrator">System Administrator</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="email">Institutional email</label>
+                <input id="email" type="email" placeholder="name@aditya.ac.in" autocomplete="username" required>
+              </div>
+              <div class="field">
+                <label for="password">Password</label>
+                <input id="password" type="password" placeholder="Enter password" autocomplete="current-password" required>
+              </div>
+              <button id="loginButton" type="submit" style="width:100%">Sign in to Staff Portal</button>
+            </form>
+            <p style="margin-top:15px">Your selected portal must match the role assigned to your account by the campus administrator. You cannot grant yourself a role by changing this selection.</p>
+          </section>
+        </div>
+        <div class="floating-mark">${logoMarkup}</div>
+      `;
+    }
+
+    function updateLoginPortal() {
+      const selectedRole = document.getElementById("loginRole")?.value || "staff";
+      const labels = {
+        staff: { title: "Staff / Faculty Login", button: "Sign in to Staff Portal", description: "Request venues and manage your own booking requests." },
+        approver: { title: "Approver Login", button: "Sign in to Approver Portal", description: "Review booking requests and manage approvals." },
+        administrator: { title: "Administrator Login", button: "Sign in to Admin Portal", description: "Manage campus venues, users and system operations." }
+      };
+      const config = labels[selectedRole] || labels.staff;
+      const heading = document.getElementById("loginHeading");
+      const description = document.getElementById("loginDescription");
+      const button = document.getElementById("loginButton");
+      if (heading) heading.textContent = config.title;
+      if (description) description.textContent = config.description;
+      if (button && !button.disabled) button.textContent = config.button;
+    }
+
+    async function login() {
+      const emailInput = document.getElementById("email");
+      const passwordInput = document.getElementById("password");
+      const button = document.getElementById("loginButton");
+      const email = emailInput?.value.trim().toLowerCase() || "";
+      const password = passwordInput?.value || "";
+      const requestedRole = String(document.getElementById("loginRole")?.value || "").trim().toLowerCase();
+
+      if (!Object.prototype.hasOwnProperty.call(roleScreens, requestedRole)) {
+        toast("Choose a valid login portal.");
+        return;
+      }
+      if (!email || !password) {
+        toast("Enter your institutional email and password.");
+        return;
+      }
+      if (!window.campusApi || typeof window.campusApi.signIn !== "function") {
+        toast("Authentication is not configured. Check firebase-connection.js.");
+        return;
+      }
+
+      if (button) {
+        button.disabled = true;
+        button.textContent = "Signing in...";
+      }
+
+      try {
+        const result = await window.campusApi.signIn(email, password);
+        if (!result?.user || !result?.profile) {
+          throw new Error("The sign-in service did not return a user profile.");
+        }
+
+        const role = String(result.profile.role || "").trim().toLowerCase();
+        if (!Object.prototype.hasOwnProperty.call(roleScreens, role)) {
+          throw new Error("Your account has an unrecognised access role. Contact the campus administrator.");
+        }
+        if (role !== requestedRole) {
+          if (window.campusApi && typeof window.campusApi.signOut === "function") {
+            await window.campusApi.signOut();
+          }
+          throw new Error(`This account is registered as ${role}. Please select the matching login portal.`);
+        }
+        const signedInEmail = String(result.user.email || result.profile.email || "").trim().toLowerCase();
+        if (!signedInEmail) {
+          throw new Error("Your campus profile does not contain an email address.");
+        }
+
+        state.user = signedInEmail;
+        state.profile = { ...result.profile, email: signedInEmail, role };
+        state.role = role;
+        load();
+        state.date = todayISO();
+        state.lastRequest = null;
+        state.lastAttempt = null;
+        go(defaultScreenForRole[role]);
+        toast("Signed in successfully.");
+      } catch (error) {
+        console.error("Campus sign-in error:", error);
+        toast(error?.message || "Login failed. Check your credentials and campus profile.");
+      } finally {
+        const currentButton = document.getElementById("loginButton");
+        if (currentButton) {
+          currentButton.disabled = false;
+          const selectedRole = document.getElementById("loginRole")?.value || "staff";
+          currentButton.textContent = ({ staff: "Sign in to Staff Portal", approver: "Sign in to Approver Portal", administrator: "Sign in to Admin Portal" })[selectedRole] || "Sign in";
+        }
+      }
+    }
+
+    async function logout() {
+      try {
+        if (window.campusApi && typeof window.campusApi.signOut === "function") {
+          await window.campusApi.signOut();
+        }
+      } catch (error) {
+        console.error("Campus sign-out error:", error);
+        toast(error?.message || "Could not sign out.");
+        return;
+      }
+
+      state.user = null;
+      state.profile = null;
+      state.role = null;
+      state.requests = [];
+      state.notifications = [];
+      state.lastRequest = null;
+      state.lastAttempt = null;
+      state.screen = 0;
+      modalRoot.innerHTML = "";
+      render();
+      toast("Signed out successfully.");
+    }
+
+    /* =====================================================================
+       6. SCREEN 02: VENUE AVAILABILITY & REQUEST MODAL
+       ===================================================================== */
+    function setAvailabilityDate(value) {
+      if (!isValidISODate(value) || value < todayISO()) {
+        toast("Choose today or a future date.");
+        render();
+        return;
+      }
+      state.date = value;
+      render();
+    }
+
+    function setAvailabilityTime() {
+      const start = document.getElementById("availabilityStart")?.value || "";
+      const end = document.getElementById("availabilityEnd")?.value || "";
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(start) ||
+        !/^([01]\d|2[0-3]):[0-5]\d$/.test(end) || start >= end) {
+        toast("Enter a valid time range. End time must be after start time.");
+        render();
+        return;
+      }
+      state.start = start;
+      state.end = end;
+      render();
+    }
+
+    function setVenueSearch(value) {
+      state.venueSearch = String(value || "").slice(0, 100);
+      render();
+    }
+
+    function setAttendeeFilter(value) {
+      const number = value === "" ? "" : Number(value);
+      if (number !== "" && (!Number.isInteger(number) || number < 1 || number > 10000)) {
+        toast("Enter a valid attendee count.");
+        render();
+        return;
+      }
+      state.attendeeFilter = number === "" ? "" : String(number);
+      render();
+    }
+
+    function availability() {
+      const content = `
+        ${stats()}
+        <div class="card" style="margin:16px 0">
+          <div class="row">
+            <h2>Find a venue</h2>
+            <span class="meta">Availability for ${fmt(state.date)}</span>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="bookDate">Date</label>
+              <input id="bookDate" type="date" value="${esc(state.date)}" min="${todayISO()}" onchange="setAvailabilityDate(this.value)">
+            </div>
+            <div class="field">
+              <label for="availabilityStart">Start time</label>
+              <input id="availabilityStart" type="time" value="${esc(state.start)}" onchange="setAvailabilityTime()">
+            </div>
+            <div class="field">
+              <label for="availabilityEnd">End time</label>
+              <input id="availabilityEnd" type="time" value="${esc(state.end)}" onchange="setAvailabilityTime()">
+            </div>
+            <div class="field">
+              <label for="venueStatus">Venue status</label>
+              <select id="venueStatus" onchange="state.filter = this.value; render()">
+                <option value="All" ${state.filter === "All" ? "selected" : ""}>All</option>
+                <option value="Available" ${state.filter === "Available" ? "selected" : ""}>Available</option>
+                <option value="Conflict" ${state.filter === "Conflict" ? "selected" : ""}>Conflict</option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="venueSearch">Search venue / facility</label>
+              <input id="venueSearch" type="search" maxlength="100" value="${esc(state.venueSearch)}" placeholder="Search by name, location or facility" oninput="setVenueSearch(this.value)">
+            </div>
+            <div class="field">
+              <label for="attendeeFilter">Minimum capacity needed</label>
+              <input id="attendeeFilter" type="number" min="1" max="10000" value="${esc(state.attendeeFilter)}" placeholder="Number of attendees" onchange="setAttendeeFilter(this.value)">
+            </div>
+          </div>
+          <div class="meta">Availability below is checked against pending and approved requests for ${fmt(state.date)}, ${esc(state.start)}–${esc(state.end)}. Final availability is rechecked when you submit.</div>
+        </div>
+
+        <div class="campus-strip">
+          <div class="campus-tile">
+            <img src="https://tse2.mm.bing.net/th/id/OIP.ArOiSfUzxb4ltjt6255-twHaE8?r=0&rs=1&pid=ImgDetMain&o=7&rm=3" alt="University campus building" loading="lazy">
+            <span>Campus spaces</span>
+          </div>
+          <div class="campus-tile">
+            <img src="https://adityatekkali.edu.in/cse/gallery/5.jpg" alt="Students on campus" loading="lazy">
+            <span>Academic life</span>
+          </div>
+          <div class="campus-tile">
+            <img src="https://th.bing.com/th/id/OIP.WcoNhtaHiGshubgwxhJohgHaEo?r=0&o=7&rm=3&rs=1&pid=ImgDetMain" alt="Campus library" loading="lazy">
+            <span>Learning facilities</span>
+          </div>
+        </div>
+
+        <h2 style="font-size:17px;margin:0 0 12px">Campus venues</h2>
+        ${venueCards()}
+      `;
+
+      return shell("Venue availability", "Search campus spaces and start a booking request.", content);
+    }
+
+    function details(id) {
+      if (!requireRole(["staff"])) return;
+      const venue = venues.find((item) => item.id === id);
+      if (!venue) {
+        toast("The selected venue could not be found.");
+        return;
+      }
+      const conflicted = hasBookingConflict(venue.id, state.date, state.start, state.end);
+      const statusClass = conflicted ? "conflict" : "available";
+      const status = conflicted ? "Conflict" : "Available";
+
+      modal(
+        `
+          <h2>${esc(venue.name)}</h2>
+          <p class="meta">${esc(venue.id)} · ${esc(venue.location)}</p>
+          <p>Capacity: <b>${venue.capacity}</b></p>
+          <p>Facilities: ${esc(venue.features)}</p>
+          <p>Status for ${fmt(state.date)} (${esc(state.start)}–${esc(state.end)}):
+            <span class="tag ${statusClass}">${status}</span></p>
+        `,
+        `
+          <button class="secondary" onclick="closeModal()">Close</button>
+          <button ${conflicted ? "disabled" : ""} onclick="closeModal(); openRequest('${esc(id)}')">Request this venue</button>
+        `
+      );
+    }
+
+    function openRequest(id, alternative = false) {
+      if (!requireRole(["staff"])) return;
+      const venue = venues.find((item) => item.id === id);
+      if (!venue) {
+        toast("The selected venue could not be found.");
+        return;
+      }
+
+      state.selectedVenue = id;
+      const attempt = alternative ? state.lastAttempt : null;
+      const requestDate = attempt?.date || state.date;
+      const requestStart = attempt?.start || state.start;
+      const requestEnd = attempt?.end || state.end;
+      state.date = requestDate;
+      state.start = requestStart;
+      state.end = requestEnd;
+      const requestPeople = Number(attempt?.people) || Math.min(40, venue.capacity);
+      const requestTitle = attempt?.title || (alternative ? "Department workshop" : "Campus event");
+      const requestPurpose = attempt?.purpose || "Department meeting and presentation.";
+      const options = venues.map((item) =>
+        `<option value="${esc(item.id)}" ${item.id === id ? "selected" : ""}>${esc(item.name)}</option>`
+      ).join("");
+
+      modal(
+        `
+          <h2>Booking request</h2>
+          <p class="meta">Complete the details below to submit your request.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="reqVenue">Venue</label>
+              <select id="reqVenue" onchange="updateVenueCapacity()">${options}</select>
+            </div>
+            <div class="field">
+              <label for="reqTitle">Event title</label>
+              <input id="reqTitle" maxlength="120" value="${esc(requestTitle)}" required>
+            </div>
+            <div class="field">
+              <label for="reqDate">Event date</label>
+              <input id="reqDate" type="date" min="${todayISO()}" value="${esc(requestDate)}" required>
+            </div>
+            <div class="field">
+              <label for="reqPeople">Expected attendees</label>
+              <input id="reqPeople" type="number" min="1" max="${venue.capacity}" step="1" value="${requestPeople}" required>
+            </div>
+            <div class="field">
+              <label for="reqStart">Start time</label>
+              <input id="reqStart" type="time" value="${esc(requestStart)}" required>
+            </div>
+            <div class="field">
+              <label for="reqEnd">End time</label>
+              <input id="reqEnd" type="time" value="${esc(requestEnd)}" required>
+            </div>
+          </div>
+          <div class="field">
+            <label for="reqPurpose">Purpose / requirements</label>
+            <textarea id="reqPurpose" maxlength="1000">${esc(requestPurpose)}</textarea>
+          </div>
+          <div class="notice info">This version stores booking requests in this browser only. It is a demonstration workflow, not shared campus booking storage.</div>
+        `,
+        `
+          <button class="secondary" onclick="closeModal()">Cancel</button>
+          <button onclick="submitRequest(${alternative})">Submit request</button>
+        `
+      );
+    }
+
+    function updateVenueCapacity() {
+      const venueId = document.getElementById("reqVenue")?.value;
+      const venue = venues.find((item) => item.id === venueId);
+      const peopleInput = document.getElementById("reqPeople");
+      if (!venue || !peopleInput) return;
+      peopleInput.max = String(venue.capacity);
+      const currentPeople = Number(peopleInput.value);
+      if (!Number.isInteger(currentPeople) || currentPeople < 1 || currentPeople > venue.capacity) {
+        peopleInput.value = String(Math.min(Math.max(currentPeople || 1, 1), venue.capacity));
+      }
+    }
+
+    function submitRequest(alternative) {
+      if (!requireRole(["staff"])) return;
+
+      const venueId = document.getElementById("reqVenue")?.value;
+      const venue = venues.find((item) => item.id === venueId);
+      const title = document.getElementById("reqTitle")?.value.trim() || "";
+      const date = document.getElementById("reqDate")?.value || "";
+      const people = Number(document.getElementById("reqPeople")?.value);
+      const start = document.getElementById("reqStart")?.value || "";
+      const end = document.getElementById("reqEnd")?.value || "";
+      const purpose = document.getElementById("reqPurpose")?.value.trim() || "";
+
+      if (!venue) {
+        toast("Choose a valid venue.");
+        return;
+      }
+      if (!title || !date || !start || !end) {
+        toast("Please complete all required fields.");
+        return;
+      }
+      if (!isValidISODate(date) || date < todayISO()) {
+        toast("The event date must be today or a future date.");
+        return;
+      }
+      if (!/^([01]\d|2[0-3]):[0-5]\d$/.test(start) || !/^([01]\d|2[0-3]):[0-5]\d$/.test(end) || end <= start) {
+        toast("Enter a valid time range. The end time must be later than the start time.");
+        return;
+      }
+      if (date === todayISO()) {
+        const now = new Date();
+        const currentTime = `${String(now.getHours()).padStart(2, "0")}:${String(now.getMinutes()).padStart(2, "0")}`;
+        if (start <= currentTime) {
+          toast("For today's booking, choose a start time later than the current time.");
+          return;
+        }
+      }
+      if (!Number.isInteger(people) || people < 1) {
+        toast("Expected attendees must be a whole number greater than zero.");
+        return;
+      }
+      if (people > venue.capacity) {
+        toast(`This venue holds up to ${venue.capacity} people. Choose a smaller attendee count or another venue.`);
+        return;
+      }
+      if (!currentUserEmail()) {
+        toast("Your account profile is missing an email address. Sign in again or contact the administrator.");
+        return;
+      }
+
+      const conflict = hasBookingConflict(venueId, date, start, end);
+      if (conflict) {
+        state.lastAttempt = { venueId, title, date, people, start, end, purpose };
+        state.date = date;
+        state.start = start;
+        state.end = end;
+        state.filter = "All";
+        closeModal();
+        go(1);
+        toast("That venue is already requested or booked for this time. Please choose a different date or time.");
+        return;
+      }
+
+      const request = {
+        id: `BK-${typeof crypto !== "undefined" && crypto.randomUUID ? crypto.randomUUID() : `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`}`,
+        venueId,
+        venue: venue.name,
+        title,
+        date,
+        people,
+        start,
+        end,
+        purpose,
+        requester: currentUserEmail(),
+        requesterEmail: currentUserEmail(),
+        requesterName: String(state.profile?.full_name || state.profile?.name || "").trim(),
+        requesterRole: String(state.profile?.role || state.role || "staff").trim(),
+        requesterDepartment: String(state.profile?.department || "").trim(),
+        requesterPhone: String(state.profile?.phone || state.profile?.phone_number || "").trim(),
+        status: "Pending",
+        reason: "",
+        created: new Date().toLocaleString()
+      };
+
+      state.requests.unshift(request);
+      state.lastRequest = request.id;
+      state.lastAttempt = null;
+      notify("New booking request", `${title} · ${venue.name} · ${fmt(date)} · ${start}–${end}`, { role: "approver" });
+      if (!save()) {
+        state.requests = state.requests.filter((item) => item.id !== request.id);
+        state.lastRequest = null;
+        return;
+      }
+      closeModal();
+      go(2);
+      toast("Request submitted. It is awaiting approval.");
+    }
+
+    /* =====================================================================
+       7. SCREENS 03 & 04: BOOKING REQUEST RESULT
+       ===================================================================== */
+    function requestResult() {
+      const r = state.requests.find((x) => x.id === state.lastRequest);
+      const canCancel = Boolean(r && r.status === "Pending" &&
+        state.role === "staff" && ownsRequest(r));
+
+      const content = `
+        <div class="card" style="max-width:760px;margin:auto">
+          <div class="row">
+            <h2>${esc(r?.title || "Booking request")}</h2>
+            <span class="tag ${r?.status === "Approved" ? "available" : "pending"}">${esc(r?.status || "Submitted")}</span>
+          </div>
+          <p class="meta">${esc(r?.id || "")} · ${esc(r?.venue || "")}</p>
+          <div class="notice">
+            ${r
+          ? "Your booking request has been sent successfully and is now in the approval workflow."
+          : "No recent booking request was found. You can create a request from Venue availability."}
+          </div>
+          <div class="grid two">
+            <div>
+              <p><b>Date</b><br>${r ? fmt(r.date) : "—"}</p>
+              <p><b>Time</b><br>${esc(r?.start || "—")}–${esc(r?.end || "—")}</p>
+              <p><b>Attendees</b><br>${esc(r?.people ?? "—")}</p>
+            </div>
+            <div>
+              <p><b>Requested by</b><br>${esc(r?.requester || "—")}</p>
+              <p><b>Purpose</b><br>${esc(r?.purpose || "—")}</p>
+              <p><b>Request ID</b><br>${esc(r?.id || "—")}</p>
+            </div>
+          </div>
+          <div class="actions">
+            ${canCancel ? `<button class="small danger" onclick="cancelPendingPrompt('${esc(r.id)}')">Cancel sent request</button>` : ""}
+            <button onclick="go(5)">Open Booking Management</button>
+            <button class="secondary" onclick="go(1)">Create another request</button>
+          </div>
+        </div>
+      `;
+
+      return shell(
+        "Booking request",
+        "Your submitted request and its current status.",
+        content
+      );
+    }
+
+    /* =====================================================================
+       8. SCREENS 05 & 06: APPROVAL INBOX & REJECTION REASON
+       ===================================================================== */
+    function review(id) {
+      if (!requireRole(["approver"])) return;
+      const r = state.requests.find((x) => x.id === id && x.status === "Pending");
+      if (!r) {
+        toast("This request is no longer pending or could not be found.");
+        render();
+        return;
+      }
+
+      modal(
+        `
+          <h2>Review booking request</h2>
+          <p><b>${esc(r.title)}</b></p>
+          <p class="meta">${esc(r.venue)} · ${fmt(r.date)} · ${esc(r.start)}–${esc(r.end)}</p>
+          <div class="requester-profile-card">
+            <h3>Requester details</h3>
+            <div class="requester-profile-grid">
+              <div><span class="meta">Full name</span><b>${esc(r.requesterName || "Not provided")}</b></div>
+              <div><span class="meta">Email address</span><b>${esc(r.requesterEmail || r.requester || "Not available")}</b></div>
+              <div><span class="meta">Account role</span><b>${esc(r.requesterRole || "Staff")}</b></div>
+              ${r.requesterDepartment ? `<div><span class="meta">Department</span><b>${esc(r.requesterDepartment)}</b></div>` : ""}
+              ${r.requesterPhone ? `<div><span class="meta">Phone</span><b>${esc(r.requesterPhone)}</b></div>` : ""}
+            </div>
+          </div>
+          <p><b>Attendees:</b> ${esc(r.people)}</p>
+          <p><b>Purpose:</b> ${esc(r.purpose)}</p>
+          <div class="notice info">Approving confirms the reservation. Rejecting asks for a reason.</div>
+        `,
+        `
+          <button class="secondary" onclick="closeModal()">Close</button>
+          <button class="danger" onclick="closeModal(); rejectPrompt('${r.id}')">Reject</button>
+          <button class="success" onclick="approve('${r.id}')">Approve request</button>
+        `
+      );
+    }
+
+    function approve(id) {
+      if (!requireRole(["approver"])) return;
+      const r = state.requests.find((x) => x.id === id && x.status === "Pending");
+      if (!r) {
+        toast("This request is no longer pending or could not be found.");
+        closeModal();
+        render();
+        return;
+      }
+      if (hasBookingConflict(r.venueId, r.date, r.start, r.end, r.id, ["Approved"])) {
+        toast("This request now overlaps an approved booking. It cannot be approved.");
+        closeModal();
+        render();
+        return;
+      }
+      const previousStatus = r.status;
+      r.status = "Approved";
+      notify("Booking approved", `${r.title} · ${r.venue} · ${fmt(r.date)} · ${r.start}–${r.end}`, { email: r.requester });
+      if (!save()) {
+        r.status = previousStatus;
+        state.notifications.shift();
+        return;
+      }
+      closeModal();
+      go(5);
+      toast("Booking approved.");
+    }
+
+    function rejectPrompt(id) {
+      if (!requireRole(["approver"])) return;
+      const r = state.requests.find((x) => x.id === id && x.status === "Pending");
+      if (!r) {
+        toast("This request is no longer pending or could not be found.");
+        render();
+        return;
+      }
+      state.lastRequest = id;
+
+      modal(
+        `
+          <h2>Reject booking request</h2>
+          <p class="meta">${esc(r.title)} · ${esc(r.venue)}</p>
+          <div class="field">
+            <label>Reason for rejection</label>
+            <textarea id="rejectReason" placeholder="Explain why this request cannot be approved."></textarea>
+          </div>
+        `,
+        `
+          <button class="secondary" onclick="closeModal(); go(5)">Cancel</button>
+          <button class="danger" onclick="reject('${id}')">Submit rejection</button>
+        `
+      );
+    }
+
+    function reject(id) {
+      if (!requireRole(["approver"])) return;
+      const reason = document.getElementById("rejectReason")?.value.trim() || "";
+      if (!reason) {
+        toast("Please enter a rejection reason.");
+        return;
+      }
+
+      const r = state.requests.find((x) => x.id === id && x.status === "Pending");
+      if (!r) {
+        toast("This request is no longer pending or could not be found.");
+        closeModal();
+        render();
+        return;
+      }
+      const previousStatus = r.status;
+      const previousReason = r.reason;
+      r.status = "Rejected";
+      r.reason = reason;
+      notify("Booking request rejected", `${r.title}: ${reason}`, { email: r.requester });
+      if (!save()) {
+        r.status = previousStatus;
+        r.reason = previousReason;
+        state.notifications.shift();
+        return;
+      }
+      closeModal();
+      go(5);
+      toast("Rejection reason saved.");
+    }
+
+    /* =====================================================================
+       9. LEGACY ARRANGEMENT HELPERS & ADMIN CONFIRMATION
+       ===================================================================== */
+    function arrangements() {
+      const items = state.requests.filter((r) => r.status === "Approved");
+
+      const listHtml = items.length
+        ? items
+          .map(
+            (r) => `
+            <div class="activity">
+              <b>${esc(r.title)}</b>
+              <small>${esc(r.venue)} · ${fmt(r.date)} · ${esc(r.start)}–${esc(r.end)}</small>
+              <div class="meta">Requester: ${esc(r.requester)} · ${esc(r.people)} attendees</div>
+              <div class="actions">
+                <button class="small secondary" onclick="arrange('${r.id}')">Add arrangement note</button>
+              </div>
+            </div>
+          `
+          )
+          .join("")
+        : `<div class="empty">Approved requests will appear here for coordination.</div>`;
+
+      return shell(
+        "Arrangements inbox",
+        "Coordinate logistics for approved campus events.",
+        `
+          <div class="grid two">
+            <div class="card">
+              <h2>Campus event arrangements</h2>
+              ${listHtml}
+            </div>
+            <div class="card">
+              <h2>Arrangement checklist</h2>
+              <p class="meta">Use notes to track setup tasks for approved bookings.</p>
+              <ul>
+                <li>Room layout and seating</li>
+                <li>Audio / visual equipment</li>
+                <li>Access and keys</li>
+                <li>Cleaning and post-event reset</li>
+              </ul>
+            </div>
+          </div>
+        `
+      );
+    }
+
+    function arrange(id) {
+      if (!requireRole(["approver"])) return;
+      const r = state.requests.find((x) => x.id === id && x.status === "Approved");
+      if (!r) {
+        toast("The approved booking could not be found.");
+        return;
+      }
+
+      modal(
+        `
+          <h2>Arrangement notes</h2>
+          <p>${esc(r.title)} · ${esc(r.venue)}</p>
+          <div class="field">
+            <label>Logistics / setup notes</label>
+            <textarea id="arrNote" placeholder="e.g. Arrange 40 seats and test projector."></textarea>
+          </div>
+        `,
+        `
+          <button class="secondary" onclick="closeModal()">Cancel</button>
+          <button onclick="saveNote('${id}')">Save notes</button>
+        `
+      );
+    }
+
+    function saveNote(id) {
+      if (!requireRole(["approver"])) return;
+      const r = state.requests.find((x) => x.id === id && x.status === "Approved");
+      if (!r) {
+        toast("The approved booking could not be found.");
+        closeModal();
+        return;
+      }
+      const previousNote = r.note || "";
+      r.note = document.getElementById("arrNote")?.value.trim() || "";
+      notify("Arrangement note updated", r.title, { role: "approver" });
+      if (!save()) {
+        r.note = previousNote;
+        state.notifications.shift();
+        return;
+      }
+      closeModal();
+      toast("Arrangement notes saved.");
+      render();
+    }
+
+    function adminInbox() {
+      const items = state.requests.filter((r) => r.status === "Approved");
+      const pendingCount = state.requests.filter((r) => r.status === "Pending").length;
+      const rejectedCount = state.requests.filter((r) => r.status === "Rejected").length;
+
+      const listHtml = items.length
+        ? items
+          .map(
+            (r) => `
+            <div class="activity">
+              <div class="row">
+                <b>${esc(r.title)}</b>
+                <span class="tag available">Approved</span>
+              </div>
+              <small>${esc(r.venue)} · ${fmt(r.date)}</small>
+              <p class="meta">${esc(r.start)}–${esc(r.end)} · ${esc(r.people)} attendees</p>
+              <div class="notice">${esc(r.note || "No additional arrangements recorded.")}</div>
+              <button class="small secondary" onclick="confirmDetails('${r.id}')">View confirmation</button>
+            </div>
+          `
+          )
+          .join("")
+        : `<div class="empty">No approved bookings yet.</div>`;
+
+      return shell(
+        "Admin booking inbox",
+        "Administrator view of confirmed venue reservations.",
+        `
+          <div class="grid two">
+            <div class="card">
+              <h2>Confirmed bookings</h2>
+              ${listHtml}
+            </div>
+            <div class="card">
+              <h2>Admin summary</h2>
+              <p>Approved <b>${items.length}</b></p>
+              <p>Pending <b>${pendingCount}</b></p>
+              <p>Rejected <b>${rejectedCount}</b></p>
+              <div class="notice info">This screen reflects decisions made in Approval inbox.</div>
+            </div>
+          </div>
+        `
+      );
+    }
+
+    function confirmDetails(id) {
+      if (!requireRole(["administrator"])) return;
+      const r = state.requests.find((x) => x.id === id && x.status === "Approved");
+      if (!r) {
+        toast("The approved booking could not be found.");
+        return;
+      }
+
+      modal(
+        `
+          <h2>Booking confirmation</h2>
+          <div class="notice">Reservation approved</div>
+          <p><b>${esc(r.title)}</b></p>
+          <p>${esc(r.venue)} · ${fmt(r.date)}</p>
+          <p>${esc(r.start)}–${esc(r.end)} · ${esc(r.people)} attendees</p>
+          <p class="meta">Confirmation ID: ${esc(r.id)}</p>
+        `,
+        `<button onclick="closeModal()">Done</button>`
+      );
+    }
+
+    /* =====================================================================
+       10. UNIFIED BOOKING MANAGEMENT
+       ===================================================================== */
+    function bookingManagement() {
+      const visible = requestsVisibleToCurrentUser();
+      const sortByDate = (a, b) =>
+        String(a.date || "").localeCompare(String(b.date || "")) ||
+        String(a.start || "").localeCompare(String(b.start || "")) ||
+        String(a.created || "").localeCompare(String(b.created || ""));
+
+      const sortedRequests = [...visible].sort(sortByDate);
+      const selectedFilter = state.bookingStatusFilter || "All";
+      const filteredRequests = selectedFilter === "All"
+        ? sortedRequests
+        : sortedRequests.filter((r) => r.status === selectedFilter);
+
+      const tableHtml = filteredRequests.length ? `
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr>
+              <th>Event / requester</th>
+              <th>Venue</th>
+              <th>Date / time</th>
+              <th>Status / details</th>
+              <th>Action</th>
+            </tr></thead>
+            <tbody>${filteredRequests.map((r) => {
+        const statusClass = r.status === "Approved" ? "available"
+          : r.status === "Rejected" ? "conflict"
+            : r.status === "Cancelled" ? "cancelled" : "pending";
+
+        let detail = `<span class="tag ${statusClass}">${esc(r.status)}</span>`;
+        let action = `<span class="meta">—</span>`;
+
+        if (r.status === "Pending") {
+          detail += `<div class="meta">Waiting for approval</div>`;
+          if (hasRole("approver")) {
+            action = `<button class="small" onclick="review('${esc(r.id)}')">Review</button>`;
+          } else if (hasRole("staff") && ownsRequest(r)) {
+            action = `<button class="small danger" onclick="cancelPendingPrompt('${esc(r.id)}')">Cancel request</button>`;
+          }
+        } else if (r.status === "Rejected") {
+          detail += `<div class="notice warn"><b>Reason:</b> ${esc(r.reason || "No reason supplied.")}</div>`;
+        } else if (r.status === "Approved") {
+          if ((hasRole("staff") && ownsRequest(r)) || hasRole("administrator")) {
+            action = `<button class="small danger" onclick="cancelPrompt('${esc(r.id)}')">Cancel booking</button>`;
+          }
+        } else if (r.status === "Cancelled") {
+          detail += `<div class="meta">${esc(r.cancelReason || "No cancellation reason provided.")}</div>`;
+        }
+
+        return `<tr>
+                <td>
+                  <b>${esc(r.title)}</b><br>
+                  <span class="meta">${esc(r.id)}</span>
+                  <div class="requester-details">
+                    <b>${esc(r.requesterName || "Name not provided")}</b>
+                    <span>${esc(r.requesterEmail || r.requester || "Email not available")}</span>
+                    ${r.requesterDepartment ? `<span>Department: ${esc(r.requesterDepartment)}</span>` : ""}
+                    ${r.requesterPhone ? `<span>Phone: ${esc(r.requesterPhone)}</span>` : ""}
+                  </div>
+                </td>
+                <td>${esc(r.venue)}</td>
+                <td>${fmt(r.date)}<br>${esc(r.start)}–${esc(r.end)}</td>
+                <td>${detail}</td>
+                <td>${action}</td>
+              </tr>`;
+      }).join("")}</tbody>
+          </table>
+        </div>` : `<div class="empty">No ${selectedFilter === "All" ? "" : selectedFilter.toLowerCase() + " "}booking requests found.</div>`;
+
+      return shell(
+        "Booking Management",
+        "View and manage all booking requests in one place. Use the filter to view each booking status.",
+        `<div class="card">
+          <div class="row">
+            <div>
+              <h2>All booking requests</h2>
+              <p class="meta">${filteredRequests.length} of ${sortedRequests.length} requests shown</p>
+            </div>
+            ${hasRole("staff") ? `<button class="small" onclick="go(1)">New booking</button>` : ""}
+          </div>
+          <div class="form-grid" style="max-width:420px;margin:12px 0">
+            <div class="field">
+              <label for="bookingStatusFilter">Filter by status</label>
+              <select id="bookingStatusFilter" onchange="setBookingStatusFilter(this.value)">
+                ${["All", "Pending", "Approved", "Rejected", "Cancelled"].map((status) =>
+          `<option value="${status}" ${selectedFilter === status ? "selected" : ""}>${status === "All" ? "All bookings" : status}</option>`
+        ).join("")}
+              </select>
+            </div>
+          </div>
+          ${tableHtml}
+        </div>`
+      );
+    }
+
+    function setBookingStatusFilter(value) {
+      const allowed = ["All", "Pending", "Approved", "Rejected", "Cancelled"];
+      state.bookingStatusFilter = allowed.includes(value) ? value : "All";
+      render();
+    }
+
+    function cancelPendingPrompt(id) {
+      const request = state.requests.find((item) => item.id === id && item.status === "Pending");
+      if (!request || state.role !== "staff" || !ownsRequest(request)) {
+        toast("You can only cancel your own pending request.");
+        return;
+      }
+      modal(
+        `<h2>Cancel sent request?</h2>
+         <p><b>${esc(request.title)}</b> · ${esc(request.venue)} · ${fmt(request.date)}</p>
+         <p>This request has already been sent. Do you want to withdraw it?</p>
+         <div class="field"><label>Cancellation reason (optional)</label>
+           <textarea id="cancelReason" placeholder="Reason for withdrawing this request"></textarea></div>`,
+        `<button class="secondary" onclick="closeModal()">Keep request</button>
+         <button class="danger" onclick="cancelPendingRequest('${esc(id)}')">Confirm cancellation</button>`
+      );
+    }
+
+    function cancelPendingRequest(id) {
+      if (!requireRole(["staff"])) return;
+      const request = state.requests.find((item) => item.id === id && item.status === "Pending");
+      if (!request || !ownsRequest(request)) {
+        toast("You can only cancel your own pending request.");
+        closeModal();
+        render();
+        return;
+      }
+      const previous = {
+        status: request.status,
+        cancelReason: request.cancelReason,
+        cancelledFromStatus: request.cancelledFromStatus
+      };
+      request.status = "Cancelled";
+      request.cancelReason = document.getElementById("cancelReason")?.value.trim() || "";
+      request.cancelledFromStatus = "Pending";
+      notify("Booking request cancelled", `${request.title} · ${request.cancelReason || "No reason provided"}`, { role: "approver" });
+      if (!save()) {
+        Object.assign(request, previous);
+        state.notifications.shift();
+        return;
+      }
+      closeModal();
+      state.bookingStatusFilter = "All";
+      go(5);
+      toast("Sent booking request cancelled.");
+    }
+
+    function cancelPrompt(id) {
+      const request = state.requests.find((item) => item.id === id && item.status === "Approved");
+      if (!request || !(hasRole("administrator") || (hasRole("staff") && ownsRequest(request)))) {
+        toast("You can only cancel your own approved booking.");
+        return;
+      }
+      state.lastRequest = id;
+      modal(
+        `<h2>Cancel booking?</h2>
+         <p><b>${esc(request.title)}</b> · ${esc(request.venue)} · ${fmt(request.date)}</p>
+         <p>Are you sure you want to cancel this approved reservation?</p>
+         <div class="field"><label>Cancellation reason</label>
+           <textarea id="cancelReason" placeholder="Reason for cancellation"></textarea></div>`,
+        `<button class="secondary" onclick="closeModal()">Keep booking</button>
+         <button class="danger" onclick="cancelBooking('${esc(id)}')">Confirm cancellation</button>`
+      );
+    }
+
+    function cancelBooking(id) {
+      if (!requireRole(["staff", "administrator"])) return;
+      const r = state.requests.find((x) => x.id === id && x.status === "Approved");
+      if (!r || (state.role === "staff" && !ownsRequest(r))) {
+        toast("You can only cancel your own approved booking.");
+        closeModal();
+        render();
+        return;
+      }
+      const previousStatus = r.status;
+      const previousReason = r.cancelReason;
+      r.status = "Cancelled";
+      r.cancelReason = document.getElementById("cancelReason")?.value.trim() || "";
+      notify("Booking cancelled", `${r.title} · ${r.cancelReason || "No reason provided"}`, { email: r.requester });
+      if (!save()) {
+        r.status = previousStatus;
+        r.cancelReason = previousReason;
+        state.notifications.shift();
+        return;
+      }
+      closeModal();
+      go(5);
+      toast("Booking cancelled.");
+    }
+
+    /* =====================================================================
+       11. SCREEN 11: NOTIFICATIONS
+       ===================================================================== */
+    function notifications() {
+      const personalNotifications = notificationsForCurrentUser();
+      const unreadCount = personalNotifications.filter((item) => !item.read).length;
+      const listHtml = personalNotifications.length
+        ? personalNotifications
+          .map((n) => `
+            <article class="activity ${n.read ? "" : "notification-unread"}">
+              <div class="row">
+                <b>${esc(n.title)}</b>
+                ${n.read ? "<span class='tag'>Read</span>" : "<span class='tag pending'>New</span>"}
+              </div>
+              <div>${esc(n.body)}</div>
+              <small>${esc(n.time ? new Date(n.time).toLocaleString() : "Time unavailable")}</small>
+              ${n.read ? "" : `<button class="small secondary" onclick="markNotificationRead('${esc(n.id)}')">Mark as read</button>`}
+            </article>
+          `)
+          .join("")
+        : `<div class="empty">You have no personal notifications yet. Booking updates for your account will appear here.</div>`;
+
+      return shell(
+        "My notifications",
+        `Private notification inbox for ${esc(currentUserEmail())}. ${unreadCount} unread update${unreadCount === 1 ? "" : "s"}.`,
+        `
+          <div class="card">
+            <div class="row">
+              <div><h2>Notification centre</h2><p class="meta">Only notifications addressed to your account or role are shown.</p></div>
+              <button class="small secondary" onclick="markRead()" ${unreadCount ? "" : "disabled"}>Mark all read</button>
+            </div>
+            ${listHtml}
+          </div>
+        `
+      );
+    }
+
+    function markNotificationRead(id) {
+      const item = notificationsForCurrentUser().find((n) => String(n.id) === String(id));
+      if (!item) {
+        toast("Notification not found for this account.");
+        return;
+      }
+      item.read = true;
+      if (!save()) {
+        item.read = false;
+        return;
+      }
+      render();
+    }
+
+    function markRead() {
+      const personal = notificationsForCurrentUser();
+      const previous = personal.map((item) => [item, item.read]);
+      personal.forEach((item) => { item.read = true; });
+      if (!save()) {
+        previous.forEach(([item, read]) => { item.read = read; });
+        return;
+      }
+      render();
+      toast("Your notifications are marked as read.");
+    }
+
+    /* =====================================================================
+       12. MAIN RENDERER & GLOBAL KEYBOARD HANDLERS
+       ===================================================================== */
+    function render() {
+      if (!state.user || !state.role) {
+        state.screen = 0;
+        signIn();
+        return;
+      }
+
+      if (!canAccessScreen(state.screen)) {
+        state.screen = defaultScreenForRole[state.role] || 0;
+      }
+      if (state.screen === 0) {
+        signIn();
+        return;
+      }
+
+      const views = [
+        null,
+        availability,
+        requestResult,
+        requestResult,
+        null,
+        bookingManagement,
+        null,
+        arrangements,
+        adminInbox,
+        null,
+        notifications,
+        null
+      ];
+
+      const view = views[state.screen];
+      if (typeof view !== "function") {
+        state.screen = defaultScreenForRole[state.role] || 0;
+        render();
+        return;
+      }
+      try {
+        app.innerHTML = view();
+      } catch (error) {
+        console.error("Screen rendering failed:", error);
+        app.innerHTML = shell(
+          "Something went wrong",
+          "The selected screen could not be displayed.",
+          `<div class="card"><p>Return to your home screen and try again.</p>
+           <button onclick="go(${defaultScreenForRole[state.role] || 1})">Return to home</button></div>`
+        );
+      }
+    }
+
+    // Close open modal when pressing Escape
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") {
+        closeModal();
+      }
+    });
+
+    // Initial render
+    render();
+  </script>
+  <script type="module" src="./firebase-connection.js"></script>
+
+</body>
+
+</html>
