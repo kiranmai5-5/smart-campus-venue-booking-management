@@ -84,14 +84,6 @@ These starter rules allow a signed-in user to read only their own profile docume
 
 Do not open `index.html` directly using `file://`. Serve the folder over HTTP.
 
-With Python installed:
-
-```bash
-python -m http.server 8000
-```
-
-Open http://localhost:8000.
-
 ### 6. Deploy with Firebase Hosting (optional)
 
 Install the Firebase CLI, sign in, and select your Firebase project:
